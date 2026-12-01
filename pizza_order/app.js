@@ -25,6 +25,9 @@ app.use('/users', usersRouter);
 var pizzaRouter = require('./routes/pizza');
 app.use('/pizza', pizzaRouter);
 
+var registerRouter = require('./routes/register');
+app.use('/Register', registerRouter);
+
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

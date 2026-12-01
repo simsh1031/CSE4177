@@ -1,0 +1,15 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    title= title
+  body
+    h1= title
+    hr
+    ul
+      each item in entries
+        li
+          strong= item.key
+          |  : #{item.value}
+    br
+    a(href="/pizza") Back to Registration Form

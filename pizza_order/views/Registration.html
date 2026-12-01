@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Registration</title>
+</head>
+<body>
+  <h1>Student Registration Form</h1>
+  <hr />
+
+  <form id="regForm" method="GET" action="/Register/order">
+    <p>
+      Name: <input type="text" name="name" required />
+    </p>
+    <p>
+      Student ID: <input type="text" name="studentId" required />
+    </p>
+    <p>
+      Major:
+      <select name="major">
+        <option value="CSE">Computer Science & Engineering</option>
+        <option value="EE">Electrical Engineering</option>
+        <option value="MATH">Mathematics</option>
+      </select>
+    </p>
+    <p>
+      Track (Checkbox):<br />
+      <label><input type="checkbox" name="track" value="Web" /> Web</label>
+      <label><input type="checkbox" name="track" value="AI" /> AI</label>
+      <label><input type="checkbox" name="track" value="Systems" /> Systems</label>
+    </p>
+    <p>
+      Enrollment Type (Radio):<br />
+      <label><input type="radio" name="type" value="Full-time" checked /> Full-time</label>
+      <label><input type="radio" name="type" value="Part-time" /> Part-time</label>
+    </p>
+
+    <p>
+      <strong>Response Format Option:</strong><br />
+      <label><input type="radio" name="format" value="html" checked /> HTML (Rendering Engine)</label>
+      <label><input type="radio" name="format" value="json" /> JSON (Client DOM Update)</label>
+    </p>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <!-- JSON 선택 시 클라이언트에서 DOM을 갱신할 영역 -->
+  <div id="jsonResult" style="margin-top: 20px; border: 1px solid #ccc; padding: 12px; display: none;">
+    <h3>Registered Info (DOM Updated via JSON)</h3>
+    <ul id="resultList"></ul>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+    const jsonBox = document.getElementById('jsonResult');
+    const resultList = document.getElementById('resultList');
+
+    form.addEventListener('submit', async function (e) {
+      const selectedFormat = form.querySelector('input[name="format"]:checked').value;
+
+      // HTML 선택 시에는 일반 GET 폼 제출로 서버가 렌더링한 HTML 페이지를 받음
+      if (selectedFormat === 'html') {
+        return;
+      }
+
+      // JSON 선택 시 페이지 이동 없이 fetch로 JSON을 받아 DOM 수정
+      e.preventDefault();
+
+      const params = new URLSearchParams(new FormData(form));
+      params.set('format', 'json');
+
+      const response = await fetch('/Register/order?' + params.toString(), {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+      const data = await response.json();
+
+      resultList.innerHTML = '';
+      Object.entries(data).forEach(([key, value]) => {
+        if (key === 'format') return;
+        const li = document.createElement('li');
+        li.textContent = `${key} : ${Array.isArray(value) ? value.join(', ') : value}`;
+        resultList.appendChild(li);
+      });
+
+      jsonBox.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
