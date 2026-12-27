@@ -10,29 +10,29 @@
 
   <form id="regForm" method="GET" action="/Register/order">
     <p>
-      Name: <input type="text" name="name" required />
+      <label>Name: <input type="text" name="name" required /></label>
     </p>
     <p>
-      Student ID: <input type="text" name="studentId" required />
+      <label>School: <input type="text" name="school" required /></label>
     </p>
     <p>
-      Major:
-      <select name="major">
-        <option value="CSE">Computer Science & Engineering</option>
-        <option value="EE">Electrical Engineering</option>
-        <option value="MATH">Mathematics</option>
-      </select>
+      <label>Student ID: <input type="text" name="studentId" required /></label>
     </p>
     <p>
-      Track (Checkbox):<br />
-      <label><input type="checkbox" name="track" value="Web" /> Web</label>
-      <label><input type="checkbox" name="track" value="AI" /> AI</label>
-      <label><input type="checkbox" name="track" value="Systems" /> Systems</label>
+      <label>Department:
+        <select name="department">
+          <option value="Electronic Engineering">Electronic Engineering</option>
+          <option value="Mechanical Engineering">Mechanical Engineering</option>
+          <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+          <option value="Chemical and Biomolecular Engineering">Chemical and Biomolecular Engineering</option>
+        </select>
+      </label>
     </p>
     <p>
-      Enrollment Type (Radio):<br />
-      <label><input type="radio" name="type" value="Full-time" checked /> Full-time</label>
-      <label><input type="radio" name="type" value="Part-time" /> Part-time</label>
+      <label>Email: <input type="email" name="email" required /></label>
+    </p>
+    <p>
+      <label>Phone: <input type="tel" name="phone" required /></label>
     </p>
 
     <p>

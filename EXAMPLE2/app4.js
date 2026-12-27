@@ -13,6 +13,11 @@ app.set("views", path.join(__dirname, "views"));
 
 // 미들웨어 등록
 app.use(express.json());
+
+app.get(["/", "/index3.html"], (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index4.html"));
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 
 // POST: 인사말 생성
@@ -95,7 +100,7 @@ app.get("/menu", (req, res) => {
 });
 
 // 서버 시작
-app.listen(3004, () => {
-  console.log("인사말 서비스: http://localhost:3004/index3.html");
+app.listen(3004, "0.0.0.0", () => {
+  console.log("인사말 서비스: http://localhost:3004/");
   console.log("서버 현황: http://localhost:3004/report");
 });
